@@ -6,9 +6,10 @@ const site = (hint: string) => ({
 }) as const
 
 const cases: [string, string][] = [
-  ['-- INSERT -- (tab to cycle)', '(tab to cycle)'],
+  ['-- INSERT -- (tab to cycle)', ''],
+  ['(tab to cycle)', ''],
   ['-- INSERT -- (tab to cycle) · speak: x', 'speak: x'],
-  ['-- INSERT -- (tab to cycle) · ← 1 agent', '(tab to cycle)'],
+  ['-- INSERT -- (tab to cycle) · ← 1 agent', ''],
   ['(shift+tab to cycle) · esc to interrupt', 'esc to interrupt'],
   ['esc to interrupt · ← 2 agents', 'esc to interrupt'],
   ['-- VISUAL -- (tab to cycle)', '-- VISUAL --'],
@@ -27,3 +28,30 @@ for (const [given, drawn] of cases) {
     expect(seen).toEqual([drawn])
   })
 }
+
+const spin = (message: string | null) => ({
+  plugin: 'quiet-footer', surface: 'terminal', component: 'Spinner',
+  props: { word: 'Perambulating', message, suffix: '…', mode: 'responding' },
+}) as const
+
+test('spinner line is hidden', async ($, on) => {
+  let reached = false
+  on('ui.render', { component: 'Spinner' }, (_, e, next) => {
+    reached = true
+    return next(e)
+  })
+  const ui = await $.ui.mount(spin(null))
+  await ui.unmount()
+  expect(reached).toBe(false)
+})
+
+test('spinner keeps a state message', async ($, on) => {
+  const seen: (string | null)[] = []
+  on('ui.render', { component: 'Spinner' }, (_, e, next) => {
+    seen.push(e.props.word)
+    return next(e)
+  })
+  const ui = await $.ui.mount(spin('Compacting conversation'))
+  await ui.unmount()
+  expect(seen).toEqual(['Perambulating'])
+})

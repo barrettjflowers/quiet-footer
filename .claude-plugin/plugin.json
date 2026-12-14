@@ -1,1 +1,1 @@
-{ "name": "quiet-footer", "version": "0.3.0", "description": "Drop -- INSERT -- and the agents hint from the line under the prompt" }
+{ "name": "quiet-footer", "version": "0.5.0", "description": "Drop -- INSERT -- and the agents hint under the prompt, and hide the spinner line" }
