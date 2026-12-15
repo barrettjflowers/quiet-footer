@@ -55,13 +55,17 @@ export const register: Register = on => {
     return next({ ...e, props: { ...e.props, hint: quiet } })
   })
 
-  // Spinner: hide the whole line ("Perambulating… (2s · ↓ 91 tokens)") by
-  // drawing an empty Box in its place. A state's own message still shows.
+  // Spinner: replace the whole line ("Perambulating… (2s · ↓ 91 tokens)")
+  // with dots cycling ". .. ..." (hooks/dots.tsx). A state's own message still shows.
   on('ui.render', { component: 'Spinner' }, ($, e, next) => {
     if (e.props.message !== null) {
       return next(e)
     }
-    const { Box } = $.ui.resolve(e)
-    return <Box />
+    const { Box, Client } = $.ui.resolve(e)
+    return (
+      <Box>
+        <Client key="dots" module="./dots.tsx" width={3} />
+      </Box>
+    )
   })
 }

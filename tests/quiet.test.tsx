@@ -34,7 +34,7 @@ const spin = (message: string | null) => ({
   props: { word: 'Perambulating', message, suffix: '…', mode: 'responding' },
 }) as const
 
-test('spinner line is hidden', async ($, on) => {
+test('spinner line is replaced by dots', async ($, on) => {
   let reached = false
   on('ui.render', { component: 'Spinner' }, (_, e, next) => {
     reached = true
