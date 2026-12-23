@@ -29,7 +29,29 @@ for (const [given, drawn] of cases) {
   })
 }
 
-const spin = (message: string | null) => ({
+const models: [string, string][] = [
+  ['claude-opus-5-6', 'Opus 5.6'],
+  ['claude-opus-5-6[1m]', 'Opus 5.6'],
+  ['claude-haiku-4-5-20251001', 'Haiku 4.5'],
+  ['claude-sonnet-4-20250514', 'Sonnet 4'],
+  ['my-gateway-model', 'my-gateway-model'],
+]
+
+for (const [id, name] of models) {
+  test(`model ${id} → ${name}`, async ($, on) => {
+    const seen: string[] = []
+    on('session.model', () => ({ value: id }))
+    on('ui.render', { component: 'PromptHint' }, (_, e, next) => {
+      seen.push(e.props.hint)
+      return next(e)
+    })
+    const ui = await $.ui.mount(site('esc to interrupt'))
+    await ui.unmount()
+    expect(seen).toEqual([`${name} · esc to interrupt`])
+  })
+}
+
+const spin =(message: string | null) => ({
   plugin: 'quiet-footer', surface: 'terminal', component: 'Spinner',
   props: { word: 'Perambulating', message, suffix: '…', mode: 'responding' },
 }) as const

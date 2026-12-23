@@ -1,1 +1,1 @@
-{ "name": "quiet-footer", "version": "0.6.0", "description": "Drop -- INSERT -- and the agents hint under the prompt, and replace the spinner line with cycling dots" }
+{ "name": "quiet-footer", "version": "0.7.0", "description": "Show the git branch, model and effort under the prompt, drop -- INSERT -- and the agents hint, and replace the spinner line with cycling dots" }
