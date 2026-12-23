@@ -1,7 +1,7 @@
 import type { Register } from 'claude-code'
 
 // Shows the git branch, model and effort first on the hint line under the
-// prompt ("main · Opus 5.6 · high"), and drops parts of that line: the vim "-- INSERT --"
+// prompt ("main · Opus 5.6 high"), and drops parts of that line: the vim "-- INSERT --"
 // indicator, the "(tab to cycle)" key hint and the "← 1 agent" hint (the keys themselves still work).
 const INSERT = /--\s*INSERT\s*--/g
 const CYCLE = /\([^()]*to cycle\)/g
@@ -98,7 +98,7 @@ export const register: Register = on => {
   on('ui.render', { component: 'PromptHint' }, async ($, e, next) => {
     const original = e.props.hint.trim()
     const model = modelName(await $.session.model().catch(() => ''))
-    const quiet = [branch ?? '', model, effort ?? '', parts(original, [INSERT, CYCLE])]
+    const quiet = [branch ?? '', `${model} ${effort ?? ''}`.trim(), parts(original, [INSERT, CYCLE])]
       .filter(part => part !== '')
       .join(' · ')
     if (quiet === original) {
